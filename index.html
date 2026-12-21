@@ -135,6 +135,24 @@ figcaption b{color:var(--ink-2);font-weight:600}
 .finding p{margin:4px 0 0;font-family:var(--serif);font-size:17.5px;line-height:1.5;color:var(--ink)}
 .prose{font-size:15.5px;color:var(--ink-2)}
 
+/* disclosure summary */
+.disclosure-summary{margin:22px 0 12px;padding:18px 22px;background:var(--paper);border:1px solid var(--rule);border-radius:12px}
+.disclosure-summary h4{margin:0;font-size:16px}
+.disclosure-summary dl{display:grid;grid-template-columns:1fr 2fr 1fr;margin:14px 0 0}
+.disclosure-summary dl div{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;text-align:center}
+.disclosure-summary dl div+div{border-left:1px solid var(--rule)}
+.disclosure-summary dt{font-size:14px;color:var(--ink-2)}
+.disclosure-summary dd{margin:0;font:600 34px/1.2 var(--serif);font-variant-numeric:lining-nums}
+.disclosure-summary .active-count{color:var(--navy)}
+.disclosure-summary .fixed-count{color:#246548}
+@media(max-width:600px){
+  .disclosure-summary{padding:14px}
+  .disclosure-summary dl{display:block;margin-top:6px}
+  .disclosure-summary dl div{flex-direction:row;justify-content:space-between;text-align:left;gap:10px;padding:6px 0}
+  .disclosure-summary dl div+div{border-left:0;border-top:1px solid var(--rule)}
+  .disclosure-summary dd{font-size:24px}
+}
+
 /* tables */
 .tbl-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--rule);border-radius:12px}
 table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
@@ -544,7 +562,16 @@ footer{padding:40px 0 64px;font-size:13.5px;color:var(--ink-3)}
       </figure>
 
       <h3 id="disclosure" style="margin-top:48px">Responsible disclosure</h3>
-      <p class="prose">We have reported all 38 triggered mechanisms, which span 19 systems and 68 gaps, to the maintainers through each project's private security channel, together with our patches. The patches range from 1 to 366 lines and block 23 of the 38 exploits completely. We update the status below as the maintainers respond, and this page lists no mechanism-level details until they have had time to fix the issues.</p>
+            <p class="prose">We have reported all 38 triggered mechanisms, which span 19 systems and 68 gaps, to the maintainers through each project's private security channel, together with our patches. The patches range from 1 to 366 lines and block 23 of the 38 exploits completely.</p>
+      <div class="disclosure-summary">
+        <h4>Current status of the 38 reported mechanisms</h4>
+        <dl>
+          <div><dt>Submitted</dt><dd>20</dd></div>
+          <div><dt>Acknowledged and In Progress</dt><dd class="active-count">3</dd></div>
+          <div><dt>Fixed</dt><dd class="fixed-count">15</dd></div>
+        </dl>
+      </div>
+      <p class="prose">We count each mechanism once. Follow-up includes project replies, requests to work on a fix, and patches awaiting review. To preserve anonymity, we show updates only in aggregate. The table below shows the status at submission.</p>
       <div class="tbl-wrap" style="margin-top:16px">
         <table class="disc">
           <thead><tr><th>System</th><th class="n">Mechanisms</th><th>Report and fix</th><th>Disclosure status</th></tr></thead>
@@ -572,7 +599,6 @@ footer{padding:40px 0 64px;font-size:13.5px;color:var(--ink-3)}
           <tfoot><tr><td>19 systems</td><td class="n">38</td><td>38 prepared</td><td>38 submitted</td></tr></tfoot>
         </table>
       </div>
-      <p class="note">Status as of the submission date.</p>
     </div>
   </div>
 </section>
